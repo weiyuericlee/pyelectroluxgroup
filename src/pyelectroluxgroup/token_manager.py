@@ -78,7 +78,3 @@ class TokenManager(ABC):
         except (jwt.PyJWTError, KeyError, TypeError, ValueError) as e:
             _LOGGER.error("Access Token is invalid - %s", e)
             return False
-        except jwt.DecodeError:
-            # Token is empty or malformed (e.g. cleared to force a refresh).
-            # Return False so async_get_access_token() performs a normal refresh.
-            return False
